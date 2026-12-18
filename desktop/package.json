@@ -1,0 +1,47 @@
+{
+  "name": "case-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C.A.S.E. Desktop Application with integrated native ASIO / WASAPI Exclusive audio host",
+  "main": "dist-electron/desktop/main/main.js",
+  "scripts": {
+    "build:native": "node scripts/build-native-win.mjs",
+    "build:check": "node scripts/build-native-win.mjs --check",
+    "build:electron": "tsc -p tsconfig.json",
+    "build": "npm run build:native && npm run build:electron",
+    "package:win": "npm --prefix .. run build && npm run build && electron-builder --win",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.8.0"
+  },
+  "build": {
+    "appId": "com.case.analogstudio",
+    "productName": "CASE Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist-electron/**/*",
+      {
+        "from": "../dist",
+        "to": "web-dist",
+        "filter": ["**/*"]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "native-host/build/Release/case_native_audio_host.exe",
+        "to": "native-host/case_native_audio_host.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  }
+}
